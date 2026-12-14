@@ -604,9 +604,143 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
+
+  /* ===== PHARMATHLON AUTOMATIC CINEMATIC INTRO ===== */
+  body.intro-active { overflow: hidden; }
+
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at center, #12365B 0%, #071426 55%, #05080E 100%);
+    animation: introFadeOut 1s ease 6.5s forwards;
+  }
+
+  .intro-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #093E78;
+    filter: blur(120px);
+    opacity: .3;
+    pointer-events: none;
+  }
+
+  .intro-college {
+    position: relative;
+    font-family: 'Cinzel', serif;
+    color: #B7F52A;
+    font-size: clamp(12px, 2vw, 20px);
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: introReveal 1s ease .4s forwards;
+  }
+
+  .intro-present {
+    position: relative;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #91A0B2;
+    letter-spacing: 8px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: introReveal 1s ease 1.3s forwards;
+  }
+
+  .intro-title {
+    position: relative;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 11vw, 120px);
+    line-height: .9;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, #FFFFFF, #B7F52A 48%, #70AFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 25px rgba(112,175,255,.45));
+    opacity: 0;
+    animation: introReveal 1.2s ease 2s forwards;
+  }
+
+  .intro-year {
+    position: relative;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 82px);
+    color: #70AFFF;
+    letter-spacing: 14px;
+    opacity: 0;
+    animation: introReveal 1s ease 3.2s forwards;
+  }
+
+  .intro-line {
+    position: relative;
+    width: 0;
+    height: 2px;
+    margin: 24px auto;
+    background: linear-gradient(90deg, transparent, #B7F52A, #70AFFF, transparent);
+    animation: introLine 1.1s ease 3.8s forwards;
+  }
+
+  .intro-tagline {
+    position: relative;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    color: #E5EDF7;
+    letter-spacing: 3px;
+    font-size: clamp(14px, 3vw, 20px);
+    opacity: 0;
+    animation: introReveal 1s ease 4.3s forwards;
+  }
+
+  @keyframes introReveal {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes introLine {
+    to { width: min(400px, 80vw); }
+  }
+
+  @keyframes introFadeOut {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+
+  @media (max-width: 600px) {
+    .intro-college { letter-spacing: 2px; }
+    .intro-present { letter-spacing: 5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #intro-screen { animation-duration: .5s; animation-delay: 2s; }
+    .intro-college, .intro-present, .intro-title,
+    .intro-year, .intro-tagline { animation-duration: .2s; }
+  }
+
 </style>
 </head>
-<body>
+<body class="intro-active">
+
+<!-- ===== AUTOMATIC PHARMATHLON INTRO ===== -->
+<div id="intro-screen" aria-label="Pharmathlon Sports Day 2K27 introduction">
+  <div class="intro-glow"></div>
+  <div class="intro-college">C.L. BAID METHA COLLEGE OF PHARMACY</div>
+  <div class="intro-present">PROUDLY PRESENTS</div>
+  <div class="intro-title">PHARMATHLON<br>SPORTS DAY</div>
+  <div class="intro-year">2K27</div>
+  <div class="intro-line"></div>
+  <div class="intro-tagline">— It Ain't Over Till It's Over —</div>
+</div>
+
 
 <!-- ══════════════════════════════════════
      COVER
@@ -857,6 +991,32 @@
 
 
 </footer>
+
+
+<script>
+  // Automatically reveal the existing rulebook after the intro.
+  document.body.classList.add("intro-active");
+
+  window.addEventListener("load", function () {
+    window.setTimeout(function () {
+      const intro = document.getElementById("intro-screen");
+      if (intro) {
+        intro.addEventListener("animationend", function (event) {
+          if (event.animationName === "introFadeOut") {
+            intro.remove();
+            document.body.classList.remove("intro-active");
+          }
+        }, { once: true });
+
+        // Fallback in case the animation event is not fired.
+        window.setTimeout(function () {
+          if (intro.isConnected) intro.remove();
+          document.body.classList.remove("intro-active");
+        }, 1200);
+      }
+    }, 6500);
+  });
+</script>
 
 </body>
 </html>
