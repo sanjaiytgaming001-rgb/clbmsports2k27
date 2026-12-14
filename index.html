@@ -192,10 +192,11 @@
   }
   .cc-name {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 24px;
+    font-size: 26px;
     letter-spacing: 2px;
-    color: #F5FAFF;
-    text-shadow: 0 0 20px rgba(208,255,69,.5);
+    color: #FFFFFF;
+    text-shadow: none;
+    font-weight: 700;
   }
   .cc-dept {
     font-size: 11px;
@@ -672,6 +673,27 @@
     animation: introReveal 1.2s ease 2s forwards;
   }
 
+
+  .intro-subtitle {
+    display: inline-block;
+    font-size: clamp(22px, 5vw, 54px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+    margin-top: 10px;
+  }
+
+  .cover-championship {
+    max-width: 1000px;
+    margin: 8px auto 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 5vw, 48px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+    color: var(--gold2);
+    text-shadow: 0 0 24px rgba(112,175,255,.25);
+    animation: fadeDown .8s ease both;
+  }
+
   .intro-year {
     position: relative;
     font-family: 'Bebas Neue', sans-serif;
@@ -735,7 +757,7 @@
   <div class="intro-glow"></div>
   <div class="intro-college">C.L. BAID METHA COLLEGE OF PHARMACY</div>
   <div class="intro-present">PROUDLY PRESENTS</div>
-  <div class="intro-title">PHARMATHLON<br>SPORTS DAY</div>
+  <div class="intro-title">PHARMATHLON<br><span class="intro-subtitle">INTER-COLLEGE PHARMACY SPORTS CHAMPIONSHIP</span></div>
   <div class="intro-year">2K27</div>
   <div class="intro-line"></div>
   <div class="intro-tagline">— It Ain't Over Till It's Over —</div>
@@ -749,7 +771,7 @@
   <div class="college-flag">C.L. Baid Metha College of Pharmacy · Chennai</div>
   <div class="cover-eyebrow">Proudly Presents</div>
   <div class="cover-title">PHARMATHLON</div>
-  <div class="cover-title">SPORTS DAY</div>
+  <div class="cover-championship">INTER-COLLEGE PHARMACY SPORTS CHAMPIONSHIP</div>
   <div class="cover-year">2K27</div>
   <div class="cover-tagline">— <span>It Ain't Over Till It's Over</span> —</div>
   <div class="divider-line"></div>
